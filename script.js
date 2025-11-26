@@ -1,4 +1,3 @@
-ClickBattle.init("sin"); // 자기 닉네임
 // // Game state
 const gameState = {
     currentImage: 1,
@@ -266,9 +265,6 @@ function handleClick(event) {
         return;
     }
 
-    // Record click for ClickBattle
-    ClickBattle.recordClick();
-
     // Increment clicks immediately
     gameState.currentClicks++;
     const requiredClicks = getRequiredClicks(gameState.currentImage);
@@ -351,7 +347,7 @@ function showSpecialPopup() {
 
 // Handle confirm button click - unlock image 21
 function handleConfirmClick() {
-    ClickBattle.recordClick();
+
     console.log('Confirm button clicked, moving to image 21');
 
     // Prevent double-clicking the confirm button
@@ -417,7 +413,6 @@ function showFinalGrid() {
 
         // Add click handler
         item.addEventListener('click', () => {
-            ClickBattle.recordClick();
             playClickSound();
         });
 
@@ -434,7 +429,6 @@ function completeGame() {
 
 // Start game functionality
 startButton.addEventListener('click', () => {
-    ClickBattle.recordClick();
     console.log('Start button clicked, initializing game...');
 
     // Start background music with user interaction
@@ -464,14 +458,12 @@ confirmButton.addEventListener('touchstart', handleConfirmClick);
 
 // Prevent context menu on long press
 imageContainer.addEventListener('contextmenu', (e) => {
-    ClickBattle.recordClick();
     e.preventDefault();
 });
 
 // Prevent double-tap zoom on mobile
 let lastTouchEnd = 0;
 imageContainer.addEventListener('touchend', (event) => {
-    ClickBattle.recordClick();
     const now = Date.now();
     if (now - lastTouchEnd <= 300) {
         event.preventDefault();
