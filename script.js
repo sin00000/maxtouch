@@ -7,13 +7,13 @@ const gameState = {
 
 // Click requirements for each image range
 const clickRequirements = {
-    1: 3,   // Images 1-3: 3 clicks
-    4: 5,   // Images 4-5: 5 clicks
-    6: 7,   // Images 6-10: 7 clicks
-    11: 10, // Images 11-15: 10 clicks
-    16: 15, // Images 16-20: 15 clicks
-    21: 100, // Image 21: 100 clicks
-    22: 1   // Image 22: auto-transition (1 click to view)
+    1: 5,   // Images 1-3: 5 clicks
+    4: 10,   // Images 4-5: 10 clicks
+    6: 20,   // Images 6-10: 20 clicks
+    11: 30, // Images 11-15: 30 clicks
+    16: 50, // Images 16-20: 200 clicks
+    21: 300, // Image 21: 1000 clicks
+    22: 1000   // Image 22: auto-transition (1 click to view)
 };
 
 // Function to get required clicks for current image
